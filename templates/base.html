@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hastane Hasta Yönlendirme Sistemi{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="{% url 'home' %}">Hasta Yönlendirme</a>
+            <nav class="nav">
+                {% if user.is_authenticated %}
+                    {% if user.role == 'PATIENT' %}
+                        <a href="{% url 'consultations:create' %}">Başvuru Oluştur</a>
+                        <a href="{% url 'consultations:my' %}">Başvurularım</a>
+                    {% endif %}
+                    {% if user.role == 'STAFF' or user.role == 'ADMIN' %}
+                        <a href="{% url 'consultations:staff_list' %}">Başvurular</a>
+                        <a href="{% url 'reports:dashboard' %}">Dashboard</a>
+                    {% endif %}
+                    <span class="nav-user">{{ user.username }} / {{ user.get_role_display }}</span>
+                    <form action="{% url 'accounts:logout' %}" method="post" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Çıkış</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">Giriş</a>
+                    <a href="{% url 'accounts:register' %}">Kayıt</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="safety-banner">
+        Bu sistem tıbbi teşhis koymaz. Acil durumlarda 112 veya en yakın acil servise başvurulmalıdır.
+    </div>
+
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

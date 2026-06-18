@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Başvurular{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Başvurular</h1>
+</div>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>Hasta</th>
+                <th>AI Departman</th>
+                <th>Final Departman</th>
+                <th>Öncelik</th>
+                <th>Durum</th>
+                <th>Atanan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for consultation in consultations %}
+                <tr>
+                    <td><a href="{% url 'consultations:detail' consultation.pk %}">{{ consultation.title }}</a></td>
+                    <td>{{ consultation.patient.username }}</td>
+                    <td>{{ consultation.suggested_department|default:'-' }}</td>
+                    <td>{{ consultation.final_department|default:'-' }}</td>
+                    <td><span class="badge priority-{{ consultation.effective_priority }}">{{ consultation.effective_priority }}</span></td>
+                    <td><span class="badge status-{{ consultation.status }}">{{ consultation.get_status_display }}</span></td>
+                    <td>{{ consultation.assigned_staff|default:'-' }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="7">Görüntülenebilir başvuru yok.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

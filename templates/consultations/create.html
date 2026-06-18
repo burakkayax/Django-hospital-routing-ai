@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Başvuru Oluştur{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Başvuru Oluştur</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.title.id_for_label }}">Başlık</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+        <label for="{{ form.symptoms_text.id_for_label }}">Semptom Açıklaması</label>
+        {{ form.symptoms_text }}
+        {{ form.symptoms_text.errors }}
+        <button type="submit" class="button primary">Gönder</button>
+    </form>
+</section>
+{% endblock %}

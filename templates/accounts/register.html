@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Kayıt{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>Hasta Kaydı</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="field-error">{{ field.errors }}</div>
+            {% endif %}
+        {% endfor %}
+        <button type="submit" class="button primary">Kayıt Ol</button>
+    </form>
+</section>
+{% endblock %}

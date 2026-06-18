@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel hero-panel">
+    <h1>Hastane Hasta Yönlendirme Sistemi</h1>
+    <p>
+        Hastalar semptom açıklaması girerek başvuru oluşturur. Sistem yalnızca poliklinik
+        yönlendirme önerisi üretir; nihai değerlendirme yetkili hastane personeli tarafından yapılır.
+    </p>
+    <div class="actions">
+        <a class="button primary" href="{% url 'accounts:register' %}">Hasta Kaydı</a>
+        <a class="button" href="{% url 'accounts:login' %}">Giriş Yap</a>
+    </div>
+</section>
+{% endblock %}

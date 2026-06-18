@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Dashboard</h1>
+</div>
+
+<section class="stats-grid">
+    <div class="stat-card"><span>Toplam</span><strong>{{ stats.total_count }}</strong></div>
+    <div class="stat-card"><span>Yeni</span><strong>{{ stats.new_count }}</strong></div>
+    <div class="stat-card"><span>İncelemede</span><strong>{{ stats.under_review_count }}</strong></div>
+    <div class="stat-card"><span>Çözülen</span><strong>{{ stats.resolved_count }}</strong></div>
+    <div class="stat-card"><span>Acil/Yüksek</span><strong>{{ stats.high_or_urgent_count }}</strong></div>
+    <div class="stat-card"><span>Departman Uyum</span><strong>%{{ stats.department_match_rate }}</strong></div>
+    <div class="stat-card"><span>Öncelik Uyum</span><strong>%{{ stats.priority_match_rate }}</strong></div>
+</section>
+
+<section class="grid two">
+    <div class="panel">
+        <h2>Departmana Göre Başvuru</h2>
+        <table>
+            <thead><tr><th>Departman</th><th>Sayı</th></tr></thead>
+            <tbody>
+                {% for item in stats.department_counts %}
+                    <tr><td>{{ item.name }}</td><td>{{ item.count }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="2">Veri yok.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="panel">
+        <h2>Duruma Göre Başvuru</h2>
+        <table>
+            <thead><tr><th>Durum</th><th>Sayı</th></tr></thead>
+            <tbody>
+                {% for item in stats.status_counts %}
+                    <tr><td>{{ item.name }}</td><td>{{ item.count }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

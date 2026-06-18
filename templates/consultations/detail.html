@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Başvuru Detayı{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>{{ consultation.title }}</h1>
+    {% if can_review and not consultation.is_terminal %}
+        <a class="button primary" href="{% url 'consultations:review' consultation.pk %}">Değerlendir</a>
+    {% endif %}
+</div>
+
+<section class="grid two">
+    <div class="panel">
+        <h2>Başvuru Bilgileri</h2>
+        <dl class="detail-list">
+            <dt>Hasta</dt><dd>{{ consultation.patient.username }}</dd>
+            <dt>Durum</dt><dd><span class="badge status-{{ consultation.status }}">{{ consultation.get_status_display }}</span></dd>
+            <dt>Semptom Metni</dt><dd>{{ consultation.symptoms_text|linebreaksbr }}</dd>
+            <dt>Oluşturma</dt><dd>{{ consultation.created_at|date:'d.m.Y H:i' }}</dd>
+        </dl>
+    </div>
+
+    <div class="panel ai-panel">
+        <h2>AI Yönlendirme Önerisi</h2>
+        <dl class="detail-list">
+            <dt>Özet</dt><dd>{{ consultation.ai_summary }}</dd>
+            <dt>Önerilen Poliklinik</dt><dd>{{ consultation.suggested_department|default:'-' }}</dd>
+            <dt>Önerilen Öncelik</dt><dd><span class="badge priority-{{ consultation.suggested_priority }}">{{ consultation.get_suggested_priority_display }}</span></dd>
+            <dt>Önerilen Yanıt</dt><dd>{{ consultation.ai_suggested_reply }}</dd>
+            <dt>Confidence</dt><dd>{{ consultation.ai_confidence|floatformat:2 }}</dd>
+        </dl>
+        <p class="notice">Bu öneri tıbbi teşhis değildir. Acil durumlarda 112 veya en yakın acil servise başvurulmalıdır.</p>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Manuel Değerlendirme</h2>
+    <dl class="detail-list compact">
+        <dt>Final Departman</dt><dd>{{ consultation.final_department|default:'Henüz belirlenmedi' }}</dd>
+        <dt>Final Öncelik</dt><dd>{{ consultation.get_final_priority_display|default:'Henüz belirlenmedi' }}</dd>
+        <dt>Atanan Personel</dt><dd>{{ consultation.assigned_staff|default:'Henüz atanmadı' }}</dd>
+    </dl>
+</section>
+
+<section class="grid two">
+    <div class="panel">
+        <h2>Yorumlar</h2>
+        <div class="comment-list">
+            {% for comment in consultation.comments.all %}
+                <article class="comment">
+                    <strong>{{ comment.author.username }}</strong>
+                    <span>{{ comment.created_at|date:'d.m.Y H:i' }}</span>
+                    <p>{{ comment.text|linebreaksbr }}</p>
+                </article>
+            {% empty %}
+                <p>Henüz yorum yok.</p>
+            {% endfor %}
+        </div>
+        <form method="post" class="form">
+            {% csrf_token %}
+            {{ comment_form.text.label_tag }}
+            {{ comment_form.text }}
+            {{ comment_form.text.errors }}
+            <button type="submit" class="button">Yorum Ekle</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>Durum Geçmişi</h2>
+        <div class="history-list">
+            {% for item in consultation.status_history.all %}
+                <div class="history-item">
+                    <strong>{{ item.get_old_status_display }} -> {{ item.get_new_status_display }}</strong>
+                    <span>{{ item.created_at|date:'d.m.Y H:i' }} / {{ item.changed_by|default:'Sistem' }}</span>
+                    {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+                </div>
+            {% empty %}
+                <p>Durum değişikliği yok.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

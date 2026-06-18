@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Başvuru Değerlendirme{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Başvuru Değerlendirme</h1>
+    <a class="button" href="{% url 'consultations:detail' consultation.pk %}">Detaya Dön</a>
+</div>
+
+<section class="panel">
+    <h2>{{ consultation.title }}</h2>
+    {% if consultation.is_terminal %}
+        <p class="notice">Bu başvuru çözüldü veya iptal edildiği için tekrar güncellenemez.</p>
+    {% endif %}
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.final_department.id_for_label }}">Final Departman</label>
+        {{ form.final_department }}
+        <label for="{{ form.final_priority.id_for_label }}">Final Öncelik</label>
+        {{ form.final_priority }}
+        <label for="{{ form.status.id_for_label }}">Durum</label>
+        {{ form.status }}
+        <label for="{{ form.assigned_staff.id_for_label }}">Atanan Personel</label>
+        {{ form.assigned_staff }}
+        <label for="{{ form.note.id_for_label }}">Durum Notu</label>
+        {{ form.note }}
+        <button type="submit" class="button primary" {% if consultation.is_terminal %}disabled{% endif %}>Güncelle</button>
+    </form>
+</section>
+{% endblock %}

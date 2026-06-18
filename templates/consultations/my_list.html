@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Başvurularım{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <h1>Başvurularım</h1>
+    <a class="button primary" href="{% url 'consultations:create' %}">Yeni Başvuru</a>
+</div>
+
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>Başlık</th>
+                <th>AI Önerisi</th>
+                <th>Öncelik</th>
+                <th>Durum</th>
+                <th>Tarih</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for consultation in consultations %}
+                <tr>
+                    <td><a href="{% url 'consultations:detail' consultation.pk %}">{{ consultation.title }}</a></td>
+                    <td>{{ consultation.suggested_department|default:'-' }}</td>
+                    <td><span class="badge priority-{{ consultation.suggested_priority }}">{{ consultation.get_suggested_priority_display }}</span></td>
+                    <td><span class="badge status-{{ consultation.status }}">{{ consultation.get_status_display }}</span></td>
+                    <td>{{ consultation.created_at|date:'d.m.Y H:i' }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Henüz başvuru yok.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

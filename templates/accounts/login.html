@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Giriş{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <h1>Giriş</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <label for="{{ form.username.id_for_label }}">Kullanıcı adı</label>
+        {{ form.username }}
+        <label for="{{ form.password.id_for_label }}">Şifre</label>
+        {{ form.password }}
+        <button type="submit" class="button primary">Giriş Yap</button>
+    </form>
+</section>
+{% endblock %}
