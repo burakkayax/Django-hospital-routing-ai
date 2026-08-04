@@ -95,26 +95,4 @@ Kural tabanlı analiz sadece metin içindeki belirli anahtar kelimeleri yakalar.
 
 Ortak yetki kontrolleri `apps/accounts/permissions.py` içinde tutulur. Hasta, form üzerinden final karar alanlarını değiştiremez. `resolved` veya `cancelled` durumundaki başvurular form ve servis katmanında tekrar güncellenemez.
 
-## Bilinen Eksikler
 
-- Gerçek hastane entegrasyonu, randevu sistemi ve SMS/e-posta bildirimi yoktur.
-- AI analizi makine öğrenmesi modeli değildir; sadece açıklanabilir anahtar kelime kuralları kullanır.
-- STAFF departman yetkisi tek departman üzerinden modellenmiştir.
-- Üretim ortamı için güvenlik, logging ve deployment ayarları sade tutulmuştur.
-
-## Geliştirme Önerileri
-
-- Çoklu departman yetkisi eklenebilir.
-- Başvuru filtreleme ve arama ekranları genişletilebilir.
-- Bildirim sistemi ve randevu entegrasyonu eklenebilir.
-- Kural seti test verileriyle zenginleştirilebilir.
-- Dashboard için tarih aralığı filtresi eklenebilir.
-
-## Sözlü Savunmada Açıklanacak Önemli Dosyalar
-
-- `apps/ai_assistant/services.py`: Yerel AI analiz mantığı.
-- `apps/ai_assistant/validators.py`: AI çıktısının doğrulanması ve fallback.
-- `apps/consultations/services.py`: Başvuru oluşturma, AI loglama ve manuel değerlendirme akışı.
-- `apps/accounts/permissions.py`: Rol bazlı erişim kontrolleri.
-- `apps/reports/services.py`: Dashboard istatistikleri ve AI-manuel uyum oranları.
-- `apps/departments/management/commands/seed_demo_data.py`: Demo verisi ve test kullanıcıları.
